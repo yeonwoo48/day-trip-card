@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# next.js / build
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# env / secrets
+.env*
+!.env.example
+*.pem
+
+# logs
+*.log
+
+# vercel
+.vercel/
+
+# local settings
+.claude/settings.local.json
+
+# macOS
+.DS_Store

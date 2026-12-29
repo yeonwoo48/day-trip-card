@@ -1,0 +1,38 @@
+export type Mood = 'move' | 'rest'
+
+export const PICK_MEMES = {
+  none: '이 마을에서는 이장님이 감자임. 이장님이 안 나가서 외출이 없음.',
+  move: '운동 많이 된다.',
+  rest: '좋~다.',
+} as const
+
+export const SHUFFLE_TEXT = {
+  title: '오늘의 카드를 섞는 중',
+  meme: '딸깍 한 번에 하루가 걸려 있음.',
+}
+
+export const CARD_STEPS = [
+  { patience: '[###]', face: '( O()O )', line: '첫 카드 나왔다.', next: '다른 거 (3번 남음)' },
+  { patience: '[##-]', face: '( o__O )', line: '다 쳐내줄게, 얼마든지.', next: '다른 거 (2번 남음)' },
+  { patience: '[#--]', face: '( o__O )', line: '너 은근 까다롭다.', next: '다른 거 (1번 남음)' },
+  { patience: '[---]', face: '( =--= )', line: '이게 끝임. 진짜임.', next: '본 카드 4장 모아 보기' },
+] as const
+
+export const COLLECT_TEXT = {
+  title: '이 중에서 골라볼까?',
+  line: '( >__< )  기권은 없음.',
+}
+
+export const DECIDE_TEXT = {
+  title: '오늘은 여기!',
+  meme: '난 여기서? 이 카드로 나가는 선택을 해버려.',
+  notice: '출발 전에 장소와 운영 시간을 확인해 주세요.',
+  restart: '처음부터 다시',
+}
+
+export const FAIL_TEXT = {
+  title: '지금은 카드를 만들 수 없어요',
+  meme: '지금 감자네 난리자베스.',
+  retry: '다시 뽑기',
+  restart: '처음부터 다시',
+}

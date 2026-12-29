@@ -1,0 +1,153 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--foreground);
+  --color-primary-foreground: var(--background);
+  --color-border: var(--foreground);
+  --color-ring: var(--foreground);
+  --font-sans: var(--font-nanum-coding), monospace;
+  --font-mono: var(--font-nanum-coding), monospace;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+}
+
+:root {
+  color-scheme: light;
+  --background: #ffe14d;
+  --foreground: #111111;
+  --radius: 0;
+}
+
+@layer base {
+  * {
+    border-color: var(--foreground);
+  }
+  html,
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    overflow-x: hidden;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  :focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .ascii {
+    margin: 0;
+    white-space: pre;
+    line-height: 1.2;
+    font-size: min(5.2vw, 20px);
+    font-family: var(--font-mono);
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 8px 16px;
+    border: 2px solid var(--foreground);
+    background: var(--background);
+    color: var(--foreground);
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn[aria-pressed='true'],
+  .btn-primary {
+    background: var(--foreground);
+    color: var(--background);
+  }
+  .btn-primary:disabled {
+    background: var(--background);
+    color: var(--foreground);
+    cursor: not-allowed;
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+  }
+
+  .card-flip {
+    animation: card-flip 0.4s ease-in-out;
+  }
+
+  .shuffle-card {
+    animation-duration: 1.2s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+  }
+  .shuffle-a { left: 0%; animation-name: shuffle-a; }
+  .shuffle-b { left: 25%; animation-name: shuffle-b; }
+  .shuffle-c { left: 50%; animation-name: shuffle-c; }
+  .shuffle-d { left: 75%; animation-name: shuffle-d; }
+
+  .mieum-drop {
+    animation: mieum-drop 0.6s ease-in 0.5s 1 forwards;
+  }
+
+  .run-in {
+    animation: run-in 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) 1 both;
+  }
+}
+
+@keyframes card-flip {
+  0% { transform: perspective(900px) rotateY(0deg); }
+  50% { transform: perspective(900px) rotateY(90deg); }
+  100% { transform: perspective(900px) rotateY(0deg); }
+}
+
+@keyframes shuffle-a {
+  0%, 15% { left: 0%; } 25%, 40% { left: 50%; } 50%, 65% { left: 75%; } 75%, 90% { left: 25%; } 100% { left: 0%; }
+}
+@keyframes shuffle-b {
+  0%, 15% { left: 25%; } 25%, 40% { left: 0%; } 50%, 65% { left: 50%; } 75%, 90% { left: 75%; } 100% { left: 25%; }
+}
+@keyframes shuffle-c {
+  0%, 15% { left: 50%; } 25%, 40% { left: 75%; } 50%, 65% { left: 25%; } 75%, 90% { left: 0%; } 100% { left: 50%; }
+}
+@keyframes shuffle-d {
+  0%, 15% { left: 75%; } 25%, 40% { left: 25%; } 50%, 65% { left: 0%; } 75%, 90% { left: 50%; } 100% { left: 75%; }
+}
+
+@keyframes mieum-drop {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(160%); opacity: 0; }
+}
+
+@keyframes run-in {
+  from { transform: translateX(-110vw); }
+  to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-flip,
+  .shuffle-card,
+  .run-in {
+    animation: none;
+  }
+  .mieum-drop {
+    animation: none;
+    opacity: 0;
+  }
+}
