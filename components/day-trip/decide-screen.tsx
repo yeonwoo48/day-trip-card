@@ -1,8 +1,9 @@
-import { BATCHIM_MIEUM, BIG_GAJA, RUNNING_POTATO } from '@/lib/ascii'
+import { BATCHIM_MIEUM, BIG_GAJA } from '@/lib/ascii'
 import type { Course } from '@/lib/courses'
 import { DECIDE_TEXT } from '@/lib/memes'
 import { AsciiArt } from './ascii-art'
 import { CourseCard } from './course-card'
+import { RunningPotato } from './running-potato'
 
 type Props = {
   course: Course
@@ -28,9 +29,7 @@ export function DecideScreen({ course, region, onRestart }: Props) {
 
       <p className="leading-relaxed text-pretty">{DECIDE_TEXT.notice}</p>
 
-      <div className="overflow-hidden">
-        <AsciiArt art={RUNNING_POTATO} className="run-in mx-auto w-fit" />
-      </div>
+      <RunningPotato />
 
       <p className="text-center leading-relaxed text-pretty">{DECIDE_TEXT.meme}</p>
 

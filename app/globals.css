@@ -107,7 +107,10 @@
   }
 
   .run-in {
-    animation: run-in 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) 1 both;
+    animation: run-in 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) 1 both paused;
+  }
+  .run-in-start {
+    animation-play-state: running;
   }
 }
 
