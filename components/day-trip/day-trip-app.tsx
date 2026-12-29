@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { COURSES, shuffledCourseOrder } from '@/lib/courses'
 import type { Mood } from '@/lib/memes'
 import { PickScreen, type Companion } from './pick-screen'
@@ -10,10 +10,10 @@ import { CollectScreen } from './collect-screen'
 import { DecideScreen } from './decide-screen'
 import { FailScreen } from './fail-screen'
 
-export type Screen = 'pick' | 'shuffle' | 'card' | 'collect' | 'decide' | 'fail'
+type Screen = 'pick' | 'shuffle' | 'card' | 'collect' | 'decide' | 'fail'
 
-export function DayTripApp({ initialScreen }: { initialScreen: Screen }) {
-  const [screen, setScreen] = useState<Screen>(initialScreen)
+export function DayTripApp() {
+  const [screen, setScreen] = useState<Screen>('pick')
   const [region, setRegion] = useState('')
   const [mood, setMood] = useState<Mood | null>(null)
   const [companion, setCompanion] = useState<Companion | null>(null)
@@ -36,7 +36,7 @@ export function DayTripApp({ initialScreen }: { initialScreen: Screen }) {
     goTo('shuffle')
   }
 
-  const restart = () => {
+  const reset = () => {
     setRegion('')
     setMood(null)
     setCompanion(null)
@@ -44,6 +44,22 @@ export function DayTripApp({ initialScreen }: { initialScreen: Screen }) {
     setChosen(null)
     goTo('pick')
   }
+
+  // 뽑을 때 방문 기록을 1칸 쌓아, 화면 2~4에서 뒤로 가기를 누르면
+  // 서비스 밖으로 나가지 않고 화면 1로 가게 한다. (PRD R28)
+  const submitPick = () => {
+    window.history.pushState(null, '')
+    startShuffle()
+  }
+
+  // 쌓아 둔 기록까지 되돌린다. 초기화는 popstate에서 한다.
+  const restart = () => window.history.back()
+
+  useEffect(() => {
+    window.history.scrollRestoration = 'manual'
+    window.addEventListener('popstate', reset)
+    return () => window.removeEventListener('popstate', reset)
+  }, [])
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col overflow-x-hidden px-4 py-8">
@@ -55,7 +71,7 @@ export function DayTripApp({ initialScreen }: { initialScreen: Screen }) {
           onRegion={setRegion}
           onMood={setMood}
           onCompanion={setCompanion}
-          onSubmit={startShuffle}
+          onSubmit={submitPick}
         />
       )}
       {screen === 'shuffle' && <ShuffleScreen onDone={() => goTo('card')} />}

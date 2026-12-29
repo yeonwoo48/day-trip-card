@@ -1,4 +1,4 @@
-import { type Course, formatCost, formatTravel } from '@/lib/courses'
+import { type Course, formatCost, formatTravel, mapSearchUrl } from '@/lib/courses'
 import { cn } from '@/lib/utils'
 
 type Props = {
@@ -24,7 +24,7 @@ export function CourseCard({ course, region, compact = false, withMapLinks = fal
       )}
     >
       <Title className={cn('font-bold text-balance', compact ? 'text-[15px] leading-snug' : 'text-xl leading-snug')}>
-        {course.name}
+        {course.title}
       </Title>
 
       <List className={cn('flex flex-col', compact ? 'gap-0.5' : 'gap-2 border-y-2 border-foreground py-3')}>
@@ -35,10 +35,10 @@ export function CourseCard({ course, region, compact = false, withMapLinks = fal
             </span>
             {withMapLinks && (
               <a
-                href={`https://map.kakao.com/link/search/${encodeURIComponent(place)}`}
+                href={mapSearchUrl(course.area, place)}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${place} 지도에서 확인 (새 창)`}
+                aria-label={`${place} 네이버 지도에서 확인 (새 창)`}
                 className="inline-flex min-h-11 items-center border-2 border-foreground px-2 text-base underline underline-offset-4"
               >
                 지도에서 확인
@@ -51,7 +51,7 @@ export function CourseCard({ course, region, compact = false, withMapLinks = fal
       <span className="flex flex-col gap-1.5">
         <span className="flex flex-col">
           <span className="font-bold">이동시간</span>
-          <span>{formatTravel(course.minutes, region)}</span>
+          <span>{formatTravel(course.travelMinutes, region)}</span>
         </span>
         <span className="flex flex-col">
           <span className="font-bold">1인 예상 비용</span>

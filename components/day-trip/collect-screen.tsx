@@ -20,11 +20,11 @@ export function CollectScreen({ courses, region, onPick }: Props) {
 
       <ul className="grid grid-cols-2 gap-2">
         {courses.map((course, i) => (
-          <li key={course.id} className="flex">
+          <li key={i} className="flex">
             <button
               type="button"
               onClick={() => onPick(i)}
-              aria-label={`${course.name} 고르기`}
+              aria-label={`${course.title} 고르기`}
               className="flex w-full cursor-pointer active:translate-y-px"
             >
               <CourseCard course={course} region={region} compact className="w-full" />

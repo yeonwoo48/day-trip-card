@@ -20,20 +20,19 @@ export function DecideScreen({ course, region, onRestart }: Props) {
         </div>
       </div>
 
-      <div className="overflow-hidden">
-        <AsciiArt art={RUNNING_POTATO} className="run-in mx-auto w-fit" />
-      </div>
-
-      <div className="flex flex-col gap-2 text-center">
-        <h1 id="decide-title" className="text-3xl font-bold">
-          {DECIDE_TEXT.title}
-        </h1>
-        <p className="leading-relaxed text-pretty">{DECIDE_TEXT.meme}</p>
-      </div>
+      <h1 id="decide-title" className="text-center text-3xl font-bold">
+        {DECIDE_TEXT.title}
+      </h1>
 
       <CourseCard course={course} region={region} withMapLinks />
 
       <p className="leading-relaxed text-pretty">{DECIDE_TEXT.notice}</p>
+
+      <div className="overflow-hidden">
+        <AsciiArt art={RUNNING_POTATO} className="run-in mx-auto w-fit" />
+      </div>
+
+      <p className="text-center leading-relaxed text-pretty">{DECIDE_TEXT.meme}</p>
 
       <button type="button" className="btn btn-primary w-full text-lg" onClick={onRestart}>
         {DECIDE_TEXT.restart}

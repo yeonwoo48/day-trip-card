@@ -1,16 +1,17 @@
+// 카드에 쓰는 코스. (PRD 5장)
 export type Course = {
-  id: number
-  name: string
+  title: string
+  area: string // 시·군. 지도 검색어에 붙인다.
   places: [string, string, string]
-  minutes: number
+  travelMinutes: number // 기준역에서 첫 장소까지, 대중교통 편도
   cost: number
 }
 
 export const COURSES: Course[] = [
-  { id: 1, name: '수원 성곽길 한 바퀴', places: ['화성행궁', '방화수류정', '행궁동 골목'], minutes: 60, cost: 2000 },
-  { id: 2, name: '인천 개항장 산책', places: ['차이나타운', '자유공원', '신포국제시장'], minutes: 70, cost: 0 },
-  { id: 3, name: '전주 한옥 골목', places: ['전주한옥마을', '경기전', '남부시장'], minutes: 110, cost: 3000 },
-  { id: 4, name: '강릉 바다 멍', places: ['안목해변', '경포해변', '강릉중앙시장'], minutes: 120, cost: 0 },
+  { title: '수원 성곽길 한 바퀴', area: '수원', places: ['화성행궁', '방화수류정', '행궁동 골목'], travelMinutes: 60, cost: 2000 },
+  { title: '인천 개항장 산책', area: '인천', places: ['차이나타운', '자유공원', '신포국제시장'], travelMinutes: 75, cost: 0 },
+  { title: '전주 한옥 골목', area: '전주', places: ['전주한옥마을', '경기전', '남부시장'], travelMinutes: 110, cost: 3000 },
+  { title: '강릉 바다 멍', area: '강릉', places: ['안목해변', '경포해변', '강릉중앙시장'], travelMinutes: 120, cost: 0 },
 ]
 
 export const REGIONS = [
@@ -25,10 +26,12 @@ export const STATIONS: Record<string, string> = {
   경기: '수원역',
 }
 
+// 10분 단위로 반올림한다. 5분보다 짧아도 "0분"이 되지 않게 한다. (PRD R12)
 export function formatDuration(minutes: number) {
-  if (minutes < 60) return `${minutes}분`
-  const hours = Math.floor(minutes / 60)
-  const rest = minutes % 60
+  const rounded = Math.max(10, Math.round(minutes / 10) * 10)
+  if (rounded < 60) return `${rounded}분`
+  const hours = Math.floor(rounded / 60)
+  const rest = rounded % 60
   return rest === 0 ? `${hours}시간` : `${hours}시간 ${rest}분`
 }
 
@@ -40,6 +43,10 @@ export function formatCost(cost: number) {
   if (cost === 0) return '0원 (교통비·식비 제외)'
   const withCommas = String(cost).replace(/\B(?=(\d{3})+(?!\d))/g, ',')
   return `약 ${withCommas}원 (교통비·식비 제외)`
+}
+
+export function mapSearchUrl(area: string, place: string) {
+  return `https://map.naver.com/p/search/${encodeURIComponent(`${area} ${place}`)}`
 }
 
 export function shuffledCourseOrder() {
