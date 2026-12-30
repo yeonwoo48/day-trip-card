@@ -1,15 +1,14 @@
-import { type Course, formatCost, formatTravel, mapSearchUrl } from '@/lib/courses'
+import { type Course, formatCost, mapSearchUrl } from '@/lib/courses'
 import { cn } from '@/lib/utils'
 
 type Props = {
   course: Course
-  region: string
   compact?: boolean
   withMapLinks?: boolean
   className?: string
 }
 
-export function CourseCard({ course, region, compact = false, withMapLinks = false, className }: Props) {
+export function CourseCard({ course, compact = false, withMapLinks = false, className }: Props) {
   const Root = compact ? 'span' : 'article'
   const Title = compact ? 'span' : 'h2'
   const List = compact ? 'span' : 'ol'
@@ -29,8 +28,8 @@ export function CourseCard({ course, region, compact = false, withMapLinks = fal
 
       <List className={cn('flex flex-col', compact ? 'gap-0.5' : 'gap-2 border-y-2 border-foreground py-3')}>
         {course.places.map((place, i) => (
-          <Item key={place} className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-            <span className="font-bold">
+          <Item key={place} className="flex items-center justify-between gap-2">
+            <span className={cn('min-w-0 font-bold', withMapLinks && 'leading-snug')}>
               {i + 1}. {place}
             </span>
             {withMapLinks && (
@@ -39,7 +38,7 @@ export function CourseCard({ course, region, compact = false, withMapLinks = fal
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${place} 네이버 지도에서 확인 (새 창)`}
-                className="inline-flex min-h-11 items-center border-2 border-foreground px-2 text-base underline underline-offset-4"
+                className="inline-flex min-h-11 shrink-0 items-center border-2 border-foreground px-2 text-base underline underline-offset-4"
               >
                 지도에서 확인
               </a>
@@ -48,15 +47,9 @@ export function CourseCard({ course, region, compact = false, withMapLinks = fal
         ))}
       </List>
 
-      <span className="flex flex-col gap-1.5">
-        <span className="flex flex-col">
-          <span className="font-bold">이동시간</span>
-          <span>{formatTravel(course.travelMinutes, region)}</span>
-        </span>
-        <span className="flex flex-col">
-          <span className="font-bold">1인 예상 비용</span>
-          <span>{formatCost(course.cost)}</span>
-        </span>
+      <span className="flex flex-col">
+        <span className="font-bold">1인 예상 비용</span>
+        <span>{formatCost(course.cost)}</span>
       </span>
     </Root>
   )

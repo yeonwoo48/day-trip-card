@@ -1,7 +1,7 @@
 'use client'
 
 import { roomForCount } from '@/lib/ascii'
-import { REGIONS, STATIONS } from '@/lib/courses'
+import { OPEN_REGIONS, REGIONS } from '@/lib/courses'
 import { PICK_MEMES, type Mood } from '@/lib/memes'
 import { AsciiArt } from './ascii-art'
 
@@ -61,8 +61,8 @@ export function PickScreen({ region, mood, companion, onRegion, onMood, onCompan
               지역 고르기
             </option>
             {REGIONS.map((r) => (
-              <option key={r} value={r} disabled={!STATIONS[r]}>
-                {STATIONS[r] ? r : `${r} (준비 중)`}
+              <option key={r} value={r} disabled={!OPEN_REGIONS.includes(r)}>
+                {OPEN_REGIONS.includes(r) ? r : `${r} (준비 중)`}
               </option>
             ))}
           </select>

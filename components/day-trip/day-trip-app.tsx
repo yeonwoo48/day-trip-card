@@ -26,7 +26,6 @@ export function DayTripApp() {
   // 뒤로 가기로 취소된 뽑기의 결과가 늦게 와도 무시하려고 센다.
   const drawId = useRef(0)
 
-  const regionLabel = region || '서울'
   const seenCourses = courses.slice(0, seenCount)
 
   const goTo = (next: Screen) => {
@@ -96,7 +95,6 @@ export function DayTripApp() {
         <CardScreen
           step={seenCount - 1}
           course={seenCourses[seenCount - 1]}
-          region={regionLabel}
           onPick={() => {
             setChosen(seenCourses[seenCount - 1])
             goTo('decide')
@@ -110,7 +108,6 @@ export function DayTripApp() {
       {screen === 'collect' && (
         <CollectScreen
           courses={seenCourses}
-          region={regionLabel}
           onPick={(index) => {
             setChosen(seenCourses[index])
             goTo('decide')
@@ -118,7 +115,7 @@ export function DayTripApp() {
         />
       )}
       {screen === 'decide' && chosen && (
-        <DecideScreen course={chosen} region={regionLabel} onRestart={restart} />
+        <DecideScreen course={chosen} onRestart={restart} />
       )}
       {screen === 'fail' && <FailScreen onRetry={startShuffle} onRestart={restart} />}
     </main>

@@ -4,11 +4,10 @@ import { CourseCard } from './course-card'
 
 type Props = {
   courses: Course[]
-  region: string
   onPick: (index: number) => void
 }
 
-export function CollectScreen({ courses, region, onPick }: Props) {
+export function CollectScreen({ courses, onPick }: Props) {
   return (
     <section className="flex flex-col gap-6" aria-labelledby="collect-title">
       <div className="flex flex-col gap-2 text-center">
@@ -27,7 +26,7 @@ export function CollectScreen({ courses, region, onPick }: Props) {
               aria-label={`${course.title} 고르기`}
               className="flex w-full cursor-pointer active:translate-y-px"
             >
-              <CourseCard course={course} region={region} compact className="w-full" />
+              <CourseCard course={course} compact className="w-full" />
             </button>
           </li>
         ))}

@@ -1,5 +1,5 @@
 import { buildCourses } from './build-courses'
-import { STATIONS } from './courses'
+import { OPEN_REGIONS } from './courses'
 import type { Mood } from './memes'
 import type { Place } from './places'
 
@@ -19,12 +19,12 @@ export function checkPlaces(places: readonly Place[]): string[] {
     if (place.moods.length === 0) problems.push(`${label}: 기분이 없음`)
     if (!isCount(place.fee)) problems.push(`${label}: 입장료가 잘못됨`)
     if (!/^\d{4}-\d{2}-\d{2}$/.test(place.checkedAt)) problems.push(`${label}: 확인한 날이 없음`)
-    for (const region of Object.keys(STATIONS)) {
-      if (!isCount(place.minutesFrom[region])) problems.push(`${label}: ${region} 이동시간이 없음`)
+    if (place.regions.length === 0 || place.regions.some((region) => !OPEN_REGIONS.includes(region))) {
+      problems.push(`${label}: 출발 지역이 잘못됨`)
     }
   }
 
-  for (const region of Object.keys(STATIONS)) {
+  for (const region of OPEN_REGIONS) {
     for (const mood of MOODS) {
       if (!buildCourses(places, region, mood)) problems.push(`${region} + ${mood}: 코스 4개를 묶을 수 없음`)
     }

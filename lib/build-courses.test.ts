@@ -1,14 +1,14 @@
 import { describe, expect, test } from 'vitest'
 import { buildCourses } from './build-courses'
 import { checkPlaces } from './check-places'
+import { OPEN_REGIONS } from './courses'
 import { PLACES } from './places'
 import { TEST_PLACES } from './places.fixture'
 
-const REGIONS = ['서울', '인천', '경기']
 const byName = new Map(TEST_PLACES.map((p) => [p.name, p]))
 
 describe('buildCourses', () => {
-  for (const region of REGIONS) {
+  for (const region of OPEN_REGIONS) {
     for (const mood of ['move', 'rest'] as const) {
       test(`${region} + ${mood}: 500번 묶어도 규칙을 지킨다`, () => {
         for (let n = 0; n < 500; n++) {
@@ -20,7 +20,6 @@ describe('buildCourses', () => {
             const places = course.places.map((name) => byName.get(name)!)
             expect(places.every((p) => p.area === course.area && p.moods.includes(mood))).toBe(true)
             expect(course.title).toBe(`${course.area} 하루 코스`)
-            expect(course.travelMinutes).toBe(places[0].minutesFrom[region])
             expect(course.cost).toBe(places[0].fee + places[1].fee + places[2].fee)
           }
         }
@@ -42,12 +41,10 @@ describe('buildCourses', () => {
     expect(buildCourses([], '서울', 'move')).toBeNull()
   })
 
-  test('편도 150분까지만 쓰고, 이동시간이 없는 지역은 뺀다', () => {
-    const at = (minutes: number) =>
-      TEST_PLACES.slice(0, 12).map((p) => ({ ...p, minutesFrom: { 서울: minutes } as Record<string, number> }))
-    expect(buildCourses(at(150), '서울', 'move')).not.toBeNull()
-    expect(buildCourses(at(151), '서울', 'move')).toBeNull()
-    expect(buildCourses(at(60), '인천', 'move')).toBeNull()
+  test('출발 지역에서 갈 만한 장소만 쓴다', () => {
+    const seoulOnly = TEST_PLACES.map((p) => ({ ...p, regions: ['서울'] }))
+    expect(buildCourses(seoulOnly, '서울', 'move')).not.toBeNull()
+    expect(buildCourses(seoulOnly, '인천', 'move')).toBeNull()
   })
 })
 
@@ -64,7 +61,7 @@ describe('checkPlaces', () => {
     expect(checkPlaces(TEST_PLACES.slice(0, 9))).toContain('서울 + move: 코스 4개를 묶을 수 없음')
   })
 
-  test.skipIf(PLACES.length === 0)('실제 장소 목록(lib/places.ts)에 문제가 없다', () => {
+  test('실제 장소 목록(lib/places.ts)에 문제가 없다', () => {
     expect(checkPlaces(PLACES)).toEqual([])
   })
 })

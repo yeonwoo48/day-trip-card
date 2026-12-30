@@ -7,11 +7,10 @@ import { RunningPotato } from './running-potato'
 
 type Props = {
   course: Course
-  region: string
   onRestart: () => void
 }
 
-export function DecideScreen({ course, region, onRestart }: Props) {
+export function DecideScreen({ course, onRestart }: Props) {
   return (
     <section className="flex flex-col gap-6" aria-labelledby="decide-title">
       <div className="flex justify-center">
@@ -25,7 +24,7 @@ export function DecideScreen({ course, region, onRestart }: Props) {
         {DECIDE_TEXT.title}
       </h1>
 
-      <CourseCard course={course} region={region} withMapLinks />
+      <CourseCard course={course} withMapLinks />
 
       <p className="leading-relaxed text-pretty">{DECIDE_TEXT.notice}</p>
 

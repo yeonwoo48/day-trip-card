@@ -4,7 +4,6 @@ import type { Place } from './places'
 
 export const COURSE_COUNT = 4
 export const PLACES_PER_COURSE = 3
-export const MAX_TRAVEL_MINUTES = 150
 
 export function shuffle<T>(items: readonly T[]): T[] {
   const result = [...items]
@@ -15,9 +14,9 @@ export function shuffle<T>(items: readonly T[]): T[] {
   return result
 }
 
-// 기분이 맞고 기준역에서 편도 150분 이내인 장소만 남긴다.
+// 기분이 맞고 그 출발 지역에서 갈 만한 장소만 남긴다.
 export function findPlaces(places: readonly Place[], region: string, mood: Mood) {
-  return places.filter((place) => place.moods.includes(mood) && place.minutesFrom[region] <= MAX_TRAVEL_MINUTES)
+  return places.filter((place) => place.moods.includes(mood) && place.regions.includes(region))
 }
 
 // 예비 코스. 같은 시·군의 장소를 3곳씩 겹치지 않게 무작위로 묶는다.
@@ -42,7 +41,6 @@ export function buildCourses(places: readonly Place[], region: string, mood: Moo
       title: `${first.area} 하루 코스`,
       area: first.area,
       places: [first.name, second.name, third.name],
-      travelMinutes: first.minutesFrom[region],
       cost: first.fee + second.fee + third.fee,
     }))
 }

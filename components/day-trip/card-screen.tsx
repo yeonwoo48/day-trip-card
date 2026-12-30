@@ -14,12 +14,11 @@ function prefersReducedMotion() {
 type Props = {
   step: number
   course: Course
-  region: string
   onPick: () => void
   onNext: () => void
 }
 
-export function CardScreen({ step, course, region, onPick, onNext }: Props) {
+export function CardScreen({ step, course, onPick, onNext }: Props) {
   const [locked, setLocked] = useState(true)
   const info = CARD_STEPS[step]
 
@@ -40,7 +39,7 @@ export function CardScreen({ step, course, region, onPick, onNext }: Props) {
       </p>
 
       <div aria-live="polite">
-        <CourseCard key={step} course={course} region={region} className="card-flip" />
+        <CourseCard key={step} course={course} className="card-flip" />
       </div>
 
       <p className="flex flex-col items-center gap-1 text-center">
