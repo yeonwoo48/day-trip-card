@@ -66,14 +66,17 @@ describe('POST /api/courses', () => {
   })
 
   test.each([
-    ['한도 초과', async () => new Response('{}', { status: 429 })],
-    ['연결 끊김', async () => Promise.reject(new TypeError('fetch failed'))],
-    ['JSON이 아닌 답', async () => Response.json({ candidates: [{ content: { parts: [{ text: '안녕' }] } }] })],
-    ['빈 답', async () => Response.json({})],
-    ['코스가 모자란 답', async () => asGemini([])],
-  ])('%s이면 502이고 다시 부르지 않는다', async (_name, reply) => {
+    ['한도 초과', 'gemini-429', async () => new Response('{}', { status: 429 })],
+    ['연결 끊김', 'failed', async () => Promise.reject(new TypeError('fetch failed'))],
+    ['JSON이 아닌 답', 'failed', async () => Response.json({ candidates: [{ content: { parts: [{ text: '안녕' }] } }] })],
+    ['빈 답', 'failed', async () => Response.json({})],
+    ['코스가 모자란 답', 'invalid-answer', async () => asGemini([])],
+    ['14초 초과', 'timeout', async () => Promise.reject(new DOMException('timeout', 'TimeoutError'))],
+  ])('%s이면 502이고 다시 부르지 않는다', async (_name, reason, reply) => {
     fetchMock.mockImplementation(reply)
-    expect((await post(INPUT)).status).toBe(502)
+    const response = await post(INPUT)
+    expect(response.status).toBe(502)
+    expect(await response.json()).toEqual({ error: reason })
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 })

@@ -16,6 +16,12 @@ const COMPANION_GUIDE: Record<Companion, string> = {
   together: '함께: 둘 이상일 때 더 재미있는 코스',
 }
 
+export class GeminiError extends Error {
+  constructor(readonly status: number) {
+    super(`Gemini ${status}`)
+  }
+}
+
 function buildPrompt(region: string, mood: Mood, companion: Companion, candidates: readonly Place[]) {
   const list = candidates.map((place) => `${place.id} | ${place.area} | ${place.name}`).join('\n')
   return `당일치기 코스 ${COURSE_COUNT}개를 만들어 줘.
@@ -82,7 +88,7 @@ export async function askGemini(
     }),
     signal: AbortSignal.timeout(TIMEOUT_MS),
   })
-  if (!response.ok) throw new Error(`Gemini ${response.status}`)
+  if (!response.ok) throw new GeminiError(response.status)
 
   const data = await response.json()
   const parts: { text?: string; thought?: boolean }[] = data?.candidates?.[0]?.content?.parts ?? []
