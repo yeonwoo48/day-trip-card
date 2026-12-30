@@ -16,7 +16,7 @@ export function CollectScreen({ courses, onPick }: Props) {
           {COLLECT_TEXT.title}
         </h1>
         <div className="flex items-center gap-3">
-          <Potato pose="ready" className="w-16" />
+          <Potato pose="guard" className="w-24" />
           <p className="bubble">{COLLECT_TEXT.line}</p>
         </div>
       </div>

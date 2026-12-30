@@ -1,4 +1,4 @@
-import { HAPPY_POTATO_SRC, POTATO_SRC } from './potato'
+import { POTATOES } from './potato'
 
 // 고른 개수에 따른 감자의 자리. 누움 → 벽에 기대 일어나는 중 → 일어나서 하트
 const POTATO_AT = [
@@ -22,7 +22,7 @@ export function PotatoRoom({ count }: { count: number }) {
       </g>
 
       <g transform={POTATO_AT[count]}>
-        <image key={count} href={count === 3 ? HAPPY_POTATO_SRC : POTATO_SRC} width="152" height="141" className={count === 3 ? 'potato-hop' : undefined} />
+        <image key={count} href={count === 3 ? POTATOES.heart.src : POTATOES.plain.src} width="152" height="141" className={count === 3 ? 'potato-hop' : undefined} />
       </g>
 
       <g fill="currentColor" className="font-bold">

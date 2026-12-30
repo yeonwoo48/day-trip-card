@@ -1,33 +1,37 @@
 import type { Pose } from '@/lib/memes'
 import { cn } from '@/lib/utils'
 
-export const POTATO_SRC = '/potato.webp' // 무표정
-export const HAPPY_POTATO_SRC = '/potato-heart.webp' // 웃으며 두 팔로 하트
-
-// 감자 사진은 2장이다. 나머지는 자세와 움직임으로 상황을 보여 준다. (docs/design.md)
-const POSES: Record<Pose, string> = {
-  happy: 'potato-hop',
-  tilt: '-rotate-12',
-  tired: 'translate-y-1 rotate-[24deg]',
-  dizzy: 'potato-dizzy',
-  ready: 'scale-105',
-  run: 'rotate-6',
-  fallen: 'rotate-90',
+// 감자 사진 5장. 배경만 지우고 그대로 쓴다. (docs/design.md)
+export const POTATOES = {
+  plain: { src: '/potato.webp', width: 345, height: 321 }, // 무표정
+  heart: { src: '/potato-heart.webp', width: 340, height: 314 }, // 두 팔로 하트
+  v: { src: '/potato-v.webp', width: 410, height: 406 }, // 브이
+  bat: { src: '/potato-bat.webp', width: 342, height: 279 }, // 화난 얼굴로 방망이
+  dizzy: { src: '/potato-dizzy.webp', width: 302, height: 340 }, // 어질어질
 }
-const HAPPY_POSES: Pose[] = ['happy', 'run']
+
+// 상황마다 쓰는 사진과 자세
+const POSES: Record<Pose, { photo: keyof typeof POTATOES; motion?: string }> = {
+  first: { photo: 'v', motion: 'potato-hop' },
+  swing: { photo: 'bat', motion: 'potato-hop' },
+  tilt: { photo: 'plain', motion: '-rotate-12' },
+  tired: { photo: 'plain', motion: 'translate-y-1 rotate-[24deg]' },
+  dizzy: { photo: 'dizzy', motion: 'potato-dizzy' },
+  guard: { photo: 'bat' },
+  run: { photo: 'heart', motion: 'rotate-6' },
+  fallen: { photo: 'plain', motion: 'rotate-90' },
+}
 
 // 장식이다. 화면 읽기 프로그램은 건너뛴다.
 export function Potato({ pose, className }: { pose: Pose; className?: string }) {
-  const happy = HAPPY_POSES.includes(pose)
+  const { photo, motion } = POSES[pose]
   return (
     <img
-      src={happy ? HAPPY_POTATO_SRC : POTATO_SRC}
+      {...POTATOES[photo]}
       alt=""
       aria-hidden="true"
-      width={happy ? 340 : 345}
-      height={happy ? 314 : 321}
       draggable={false}
-      className={cn('h-auto shrink-0', POSES[pose], className)}
+      className={cn('h-auto shrink-0', motion, className)}
     />
   )
 }

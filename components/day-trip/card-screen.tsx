@@ -44,7 +44,7 @@ export function CardScreen({ step, course, onPick, onNext }: Props) {
       </div>
 
       <div className="flex items-center justify-center gap-3">
-        <Potato key={step} pose={info.pose} className="w-20" />
+        <Potato key={step} pose={info.pose} className={info.pose === 'swing' ? 'w-24' : 'w-20'} />
         <p className="bubble">{info.line}</p>
       </div>
 

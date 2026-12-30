@@ -2,7 +2,7 @@ export const MOODS = ['move', 'rest'] as const // 돌아다닐래, 쉬다 올래
 export type Mood = (typeof MOODS)[number]
 
 // 감자 자세. 그림은 components/day-trip/potato.tsx에 있다.
-export type Pose = 'happy' | 'tilt' | 'tired' | 'dizzy' | 'ready' | 'run' | 'fallen'
+export type Pose = 'first' | 'swing' | 'tilt' | 'tired' | 'dizzy' | 'guard' | 'run' | 'fallen'
 
 export const PICK_MEMES = {
   none: '이 마을에서는 이장님이 감자임. 이장님이 안 나가서 외출이 없음.',
@@ -21,8 +21,8 @@ export const SHUFFLE_TEXT = {
 }
 
 export const CARD_STEPS = [
-  { patience: '[###]', pose: 'happy', line: '첫 카드 나왔다.', next: '다른 거 (3번 남음)' },
-  { patience: '[##-]', pose: 'tilt', line: '다 쳐내줄게, 얼마든지.', next: '다른 거 (2번 남음)' },
+  { patience: '[###]', pose: 'first', line: '첫 카드 나왔다.', next: '다른 거 (3번 남음)' },
+  { patience: '[##-]', pose: 'swing', line: '다 쳐내줄게, 얼마든지.', next: '다른 거 (2번 남음)' },
   { patience: '[#--]', pose: 'tilt', line: '너 은근 까다롭다.', next: '다른 거 (1번 남음)' },
   { patience: '[---]', pose: 'tired', line: '이게 끝임. 진짜임.', next: '본 카드 4장 모아 보기' },
 ] as const

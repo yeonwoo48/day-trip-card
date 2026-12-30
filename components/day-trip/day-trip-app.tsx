@@ -10,6 +10,7 @@ import { CardScreen } from './card-screen'
 import { CollectScreen } from './collect-screen'
 import { DecideScreen } from './decide-screen'
 import { FailScreen } from './fail-screen'
+import { POTATOES } from './potato'
 
 const MIN_SHUFFLE_MS = 1000
 
@@ -70,6 +71,11 @@ export function DayTripApp() {
 
   // 쌓아 둔 기록까지 되돌린다. 초기화는 popstate에서 한다.
   const restart = () => window.history.back()
+
+  // 화면이 바뀔 때 감자가 늦게 나타나지 않게 미리 받아 둔다.
+  useEffect(() => {
+    for (const { src } of Object.values(POTATOES)) new Image().src = src
+  }, [])
 
   useEffect(() => {
     window.history.scrollRestoration = 'manual'
