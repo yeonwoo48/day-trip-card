@@ -300,7 +300,7 @@ Next.js(React, TypeScript)와 Tailwind CSS로 만든다. Vercel 무료 플랜과
 | Gemini 무료 티어 | 만 18세 이상만 사용 가능 | 20대 친구들에게만 링크를 공유한다 |
 | Google 프로젝트 | 결제 수단을 연결하면 요금이 나올 수 있음 | 결제 수단을 연결하지 않는다 |
 
-모델은 `gemini-3.8-flash`로 시작한다. 느리거나 한도가 작으면 `gemini-3.5-flash-lite`와 비교한다.
+모델은 `gemini-3.5-flash-lite`를 쓴다. 처음 정한 `gemini-3.8-flash`는 2026-12-30 시험에서 한도 초과(429)와 과부하(503)가 나와 바꿨다.
 
 ## **8\. 위험과 대응**
 

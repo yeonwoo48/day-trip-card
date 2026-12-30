@@ -3,7 +3,7 @@ import type { Companion } from '@/lib/courses'
 import type { Mood } from '@/lib/memes'
 import type { Place } from '@/lib/places'
 
-const MODEL = 'gemini-3.8-flash'
+const MODEL = 'gemini-3.5-flash-lite'
 // 휴대폰이 15초에서 끊으므로 그보다 먼저 멈춘다. (PRD R8)
 const TIMEOUT_MS = 14_000
 
