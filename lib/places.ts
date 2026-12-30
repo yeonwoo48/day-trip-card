@@ -21,7 +21,7 @@ export const PLACES: Place[] = [
   { id: 'gwacheon-1', name: '서울대공원 동물원', area: '과천', moods: ['move'], regions: ALL, fee: 5000, checkedAt: '2026-12-30' },
   { id: 'gwacheon-3', name: '국립현대미술관 과천', area: '과천', moods: ['move'], regions: ALL, fee: 3000, checkedAt: '2026-12-30' },
   { id: 'gwacheon-2', name: '국립과천과학관', area: '과천', moods: ['move'], regions: ALL, fee: 4000, checkedAt: '2026-12-30' },
-  { id: 'yongin-4', name: '용인중앙시장', area: '용인', moods: ['move'], regions: ALL, fee: 0, checkedAt: '2026-12-30' },
+  { id: 'yongin-5', name: '기흥호수공원', area: '용인', moods: ['move'], regions: ALL, fee: 0, checkedAt: '2026-12-30' },
   { id: 'yongin-2', name: '백남준아트센터', area: '용인', moods: ['move'], regions: ALL, fee: 0, checkedAt: '2026-12-30' },
   { id: 'yongin-3', name: '경기도박물관', area: '용인', moods: ['move'], regions: ALL, fee: 0, checkedAt: '2026-12-30' },
   { id: 'gwangmyeong-1', name: '광명동굴', area: '광명', moods: ['move'], regions: ALL, fee: 10000, checkedAt: '2026-12-30' },
