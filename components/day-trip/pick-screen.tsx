@@ -31,12 +31,12 @@ export function PickScreen({ region, mood, companion, onRegion, onMood, onCompan
   const meme = mood ? PICK_MEMES[mood] : PICK_MEMES.none
 
   return (
-    <section className="flex flex-1 flex-col gap-6" aria-labelledby="pick-title">
+    <section className="pick-screen" aria-labelledby="pick-title">
       <h1 id="pick-title" className="text-2xl leading-[33px] font-bold text-balance">
         오늘 하루, 어디로 갈까?
       </h1>
 
-      <div className="scene gap-3">
+      <div className="scene">
         <PotatoRoom count={pickedCount} />
         <p
           className="flex min-h-[46px] items-center px-2 text-center text-[15px] leading-[23px] font-medium text-balance"

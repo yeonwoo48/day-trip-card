@@ -13,7 +13,7 @@ export function PotatoRoom({ count }: { count: number }) {
   const wall = (shown: boolean) => `transition-opacity duration-300 motion-reduce:transition-none ${shown ? '' : 'opacity-0'}`
 
   return (
-    <svg viewBox="0 0 300 180" aria-hidden="true" className="w-full max-w-[320px] text-foreground">
+    <svg viewBox="0 0 300 180" aria-hidden="true" className="potato-room text-foreground">
       <g stroke="currentColor" strokeWidth="4" strokeLinecap="round">
         <path d="M8 174H292" />
         <path d="M8 6V174" className={wall(count < 3)} />
