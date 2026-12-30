@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from 'next'
 import { Nanum_Gothic_Coding } from 'next/font/google'
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css'
 import './globals.css'
 
+// 아스키 그림에만 쓴다. 나머지 글자는 Pretendard다. (docs/design.md)
 const nanumCoding = Nanum_Gothic_Coding({
   weight: ['400', '700'],
   subsets: ['latin'],
@@ -18,7 +20,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   colorScheme: 'light',
-  themeColor: '#FFE14D',
+  themeColor: '#FFFDF5',
 }
 
 export default function RootLayout({

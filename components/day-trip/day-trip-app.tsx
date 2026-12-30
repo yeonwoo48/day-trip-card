@@ -78,7 +78,7 @@ export function DayTripApp() {
   }, [])
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col overflow-x-hidden px-4 py-8">
+    <main className="mx-auto flex min-h-dvh w-full max-w-[430px] flex-col overflow-x-clip px-5 pt-6">
       {screen === 'pick' && (
         <PickScreen
           region={region}

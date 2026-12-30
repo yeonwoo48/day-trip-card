@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import type { Course } from '@/lib/courses'
 import { CARD_STEPS } from '@/lib/memes'
 import { CourseCard } from './course-card'
+import { Potato } from './potato'
 
 const FLIP_MS = 400
 
@@ -33,24 +34,22 @@ export function CardScreen({ step, course, onPick, onNext }: Props) {
   }
 
   return (
-    <section className="flex flex-col gap-6" aria-label={`${step + 1}번째 카드`}>
-      <p className="text-center text-lg font-bold">
-        감자 인내심 <span className="font-mono">{info.patience}</span>
+    <section className="flex flex-1 flex-col gap-5" aria-label={`${step + 1}번째 카드`}>
+      <p className="flex items-center justify-between text-[15px] font-semibold">
+        감자 인내심 <span className="font-mono text-lg font-bold">{info.patience}</span>
       </p>
 
       <div aria-live="polite">
-        <CourseCard key={step} course={course} className="card-flip" />
+        <CourseCard key={step} course={course} flip />
       </div>
 
-      <p className="flex flex-col items-center gap-1 text-center">
-        <span aria-hidden="true" className="ascii">
-          {info.face}
-        </span>
-        <span className="leading-relaxed">{info.line}</span>
-      </p>
+      <div className="flex items-center justify-center gap-3">
+        <Potato key={step} pose={info.pose} className="w-20" />
+        <p className="bubble">{info.line}</p>
+      </div>
 
-      <div className="flex flex-col gap-3">
-        <button type="button" className="btn btn-primary w-full text-lg" disabled={locked} onClick={onPick}>
+      <div className="cta-bar">
+        <button type="button" className="btn btn-primary btn-hold w-full" disabled={locked} onClick={onPick}>
           여기로 갈래
         </button>
         <button type="button" className="btn w-full" disabled={locked} onClick={handleNext}>

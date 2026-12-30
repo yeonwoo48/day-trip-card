@@ -1,9 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { potato } from '@/lib/ascii'
 import { SHUFFLE_TEXT } from '@/lib/memes'
-import { AsciiArt } from './ascii-art'
+import { Potato } from './potato'
 
 const CARD_CLASSES = ['shuffle-a', 'shuffle-b', 'shuffle-c', 'shuffle-d']
 
@@ -17,26 +16,26 @@ export function ShuffleScreen() {
   }, [])
 
   return (
-    <section className="flex flex-1 flex-col justify-center gap-8" aria-live="polite" aria-busy="true">
+    <section className="flex flex-1 flex-col justify-center gap-8 pb-6" aria-live="polite" aria-busy="true">
       <div className="relative w-full" style={{ aspectRatio: '4 / 1.6' }}>
         {CARD_CLASSES.map((cls) => (
           <div
             key={cls}
             aria-hidden="true"
-            className={`shuffle-card ${cls} absolute top-0 flex h-full w-[calc(25%-6px)] border-2 border-foreground bg-foreground p-1.5`}
+            className={`card-back shuffle-card ${cls} absolute top-0 h-full w-[calc(25%-6px)]`}
           >
-            <div className="flex-1 border-2 border-background" />
+            ?
           </div>
         ))}
       </div>
 
       <div className="flex justify-center">
-        <AsciiArt art={potato('dizzy')} />
+        <Potato pose="dizzy" className="w-40" />
       </div>
 
       <div className="flex flex-col gap-2 text-center">
-        <h1 className="text-xl font-bold">{SHUFFLE_TEXT.title}</h1>
-        <p className="leading-relaxed">{SHUFFLE_TEXT.memes[memeIndex].line}</p>
+        <h1 className="text-2xl leading-[33px] font-bold">{SHUFFLE_TEXT.title}</h1>
+        <p className="text-[15px] leading-[23px] font-medium text-muted">{SHUFFLE_TEXT.memes[memeIndex].line}</p>
       </div>
     </section>
   )
