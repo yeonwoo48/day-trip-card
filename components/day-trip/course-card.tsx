@@ -22,9 +22,12 @@ export function CourseCard({ course, compact = false, withMapLinks = false, clas
         className,
       )}
     >
-      <Title className={cn('font-bold text-balance', compact ? 'text-[15px] leading-snug' : 'text-xl leading-snug')}>
-        {course.title}
-      </Title>
+      <span className="flex flex-col gap-1">
+        <Title className={cn('font-bold text-balance', compact ? 'text-[15px] leading-snug' : 'text-xl leading-snug')}>
+          {course.title}
+        </Title>
+        {course.source === 'ai' && <span className={compact ? undefined : 'text-sm'}>AI가 묶은 코스</span>}
+      </span>
 
       <List className={cn('flex flex-col', compact ? 'gap-0.5' : 'gap-2 border-y-2 border-foreground py-3')}>
         {course.places.map((place, i) => (

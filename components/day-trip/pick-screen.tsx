@@ -1,11 +1,9 @@
 'use client'
 
 import { roomForCount } from '@/lib/ascii'
-import { OPEN_REGIONS, REGIONS } from '@/lib/courses'
+import { OPEN_REGIONS, REGIONS, type Companion } from '@/lib/courses'
 import { PICK_MEMES, type Mood } from '@/lib/memes'
 import { AsciiArt } from './ascii-art'
-
-export type Companion = 'solo' | 'together'
 
 type Props = {
   region: string

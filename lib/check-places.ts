@@ -1,9 +1,8 @@
 import { buildCourses } from './build-courses'
 import { OPEN_REGIONS } from './courses'
-import type { Mood } from './memes'
+import { MOODS } from './memes'
 import type { Place } from './places'
 
-const MOODS: Mood[] = ['move', 'rest']
 const isCount = (value: unknown) => Number.isInteger(value) && (value as number) >= 0
 
 // 장소 목록에서 잘못된 곳을 찾아 문장으로 돌려준다. 문제가 없으면 빈 배열이다.

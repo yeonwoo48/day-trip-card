@@ -12,7 +12,7 @@ type Props = {
 
 export function DecideScreen({ course, onRestart }: Props) {
   return (
-    <section className="flex flex-col gap-6" aria-labelledby="decide-title">
+    <section className="flex flex-col gap-4" aria-labelledby="decide-title">
       <div className="flex justify-center">
         <div className="flex flex-col">
           <AsciiArt art={BIG_GAJA} className="font-bold" />

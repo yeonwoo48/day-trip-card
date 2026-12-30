@@ -1,10 +1,10 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import type { Course } from '@/lib/courses'
+import type { Companion, Course } from '@/lib/courses'
 import type { Mood } from '@/lib/memes'
 import { requestCourses } from '@/lib/request-courses'
-import { PickScreen, type Companion } from './pick-screen'
+import { PickScreen } from './pick-screen'
 import { ShuffleScreen } from './shuffle-screen'
 import { CardScreen } from './card-screen'
 import { CollectScreen } from './collect-screen'
@@ -34,7 +34,7 @@ export function DayTripApp() {
   }
 
   const startShuffle = async () => {
-    if (!mood) return
+    if (!mood || !companion) return
     const id = ++drawId.current
     setSeenCount(1)
     setChosen(null)
@@ -42,7 +42,7 @@ export function DayTripApp() {
 
     // 답이 빨리 와도 섞는 화면을 최소 1초는 보여 준다. (PRD R6)
     const [drawn] = await Promise.all([
-      requestCourses(region, mood),
+      requestCourses(region, mood, companion),
       new Promise((resolve) => window.setTimeout(resolve, MIN_SHUFFLE_MS)),
     ])
     if (id !== drawId.current) return

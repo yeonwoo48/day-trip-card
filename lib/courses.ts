@@ -4,7 +4,11 @@ export type Course = {
   area: string // 시·군. 지도 검색어에 붙인다.
   places: [string, string, string]
   cost: number
+  source: 'ai' | 'backup' // ai일 때만 "AI가 묶은 코스"를 보여 준다. (PRD R29)
 }
+
+export const COMPANIONS = ['solo', 'together'] as const // 혼자, 함께
+export type Companion = (typeof COMPANIONS)[number]
 
 export const REGIONS = [
   '서울', '인천', '경기', '강원', '대전', '세종', '충북', '충남', '광주',

@@ -1,4 +1,5 @@
-export type Mood = 'move' | 'rest'
+export const MOODS = ['move', 'rest'] as const // 돌아다닐래, 쉬다 올래
+export type Mood = (typeof MOODS)[number]
 
 export const PICK_MEMES = {
   none: '이 마을에서는 이장님이 감자임. 이장님이 안 나가서 외출이 없음.',
