@@ -82,7 +82,7 @@ PRD의 요구사항(R1~R29)을 순서대로 개발하기 위한 계획이다. �
 
 ### 페이즈 2. 배포하고 휴대폰에서 확인
 
-배포 주소: https://dangil-course.vercel.app/
+배포 주소: https://day-trip-card.vercel.app/
 
 **할 일**
 - [ ] (연우) Vercel에 GitHub 계정으로 로그인하고 `day-trip-card` 저장소를 연결한다. 무료 플랜(Hobby)을 쓴다.
