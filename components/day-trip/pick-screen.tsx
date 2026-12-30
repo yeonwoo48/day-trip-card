@@ -1,6 +1,7 @@
 'use client'
 
 import { ChevronDown } from 'lucide-react'
+import Link from 'next/link'
 import { OPEN_REGIONS, REGIONS, type Companion } from '@/lib/courses'
 import { PICK_MEMES, type Mood } from '@/lib/memes'
 import { PotatoRoom } from './potato-room'
@@ -32,9 +33,18 @@ export function PickScreen({ region, mood, companion, onRegion, onMood, onCompan
 
   return (
     <section className="pick-screen" aria-labelledby="pick-title">
-      <h1 id="pick-title" className="text-2xl leading-[33px] font-bold text-balance">
-        오늘 하루, 어디로 갈까?
-      </h1>
+      <div className="flex items-start justify-between gap-2">
+        <h1 id="pick-title" className="text-2xl leading-[33px] font-bold text-balance">
+          오늘 하루, 어디로 갈까?
+        </h1>
+        {/* 누르는 영역은 44px이지만 제목 줄의 높이는 늘리지 않는다. */}
+        <Link
+          href="/guestbook"
+          className="-my-[5.5px] -mr-2 flex min-h-11 shrink-0 items-center px-2 text-[15px] font-semibold text-muted underline underline-offset-4"
+        >
+          방명록
+        </Link>
+      </div>
 
       <div className="scene">
         <PotatoRoom count={pickedCount} />
