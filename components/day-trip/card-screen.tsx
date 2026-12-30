@@ -22,6 +22,7 @@ type Props = {
 export function CardScreen({ step, course, onPick, onNext }: Props) {
   const [locked, setLocked] = useState(true)
   const info = CARD_STEPS[step]
+  const [nextLabel, nextCount] = info.next.split(' (')
 
   useEffect(() => {
     const timer = window.setTimeout(() => setLocked(false), prefersReducedMotion() ? 0 : FLIP_MS)
@@ -34,18 +35,33 @@ export function CardScreen({ step, course, onPick, onNext }: Props) {
   }
 
   return (
-    <section className="flex flex-1 flex-col gap-5" aria-label={`${step + 1}번째 카드`}>
+    <section className="flex flex-1 flex-col gap-4 [@media(max-height:600px)]:gap-3" aria-label={`${step + 1}번째 카드`}>
       <p className="flex items-center justify-between text-[15px] font-semibold">
-        감자 인내심 <span className="font-mono text-lg font-bold">{info.patience}</span>
+        감자 인내심{' '}
+        <span className="font-mono text-[28px] leading-[33px] font-bold">
+          {[...info.patience].map((cell, i) => (
+            <span key={i} className="relative inline-block">
+              {cell}
+              {/* 방금 줄어든 칸의 #이 떨어진다. 첫 칸은 괄호다. */}
+              {step > 0 && i === CARD_STEPS.length - step && (
+                <span key={step} aria-hidden="true" className="patience-drop absolute inset-0">
+                  #
+                </span>
+              )}
+            </span>
+          ))}
+        </span>
       </p>
 
       <div aria-live="polite">
         <CourseCard key={step} course={course} flip />
       </div>
 
-      <div className="flex items-center justify-center gap-3">
-        <Potato key={step} pose={info.pose} className={info.pose === 'swing' ? 'w-24' : 'w-20'} />
-        <p className="bubble">{info.line}</p>
+      <div className="potato-stage">
+        <div className="potato-talk">
+          <Potato key={step} pose={info.pose} className="h-(--potato-h) w-auto" />
+          <p className="bubble">{info.line}</p>
+        </div>
       </div>
 
       <div className="cta-bar">
@@ -53,7 +69,9 @@ export function CardScreen({ step, course, onPick, onNext }: Props) {
           여기로 갈래
         </button>
         <button type="button" className="btn w-full" disabled={locked} onClick={handleNext}>
-          {info.next}
+          <span>
+            {nextLabel} {nextCount && <span className="inline-block">({nextCount}</span>}
+          </span>
         </button>
       </div>
     </section>
