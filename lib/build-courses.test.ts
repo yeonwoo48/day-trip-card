@@ -19,6 +19,8 @@ describe('buildCourses', () => {
           for (const course of courses) {
             const places = course.places.map((name) => byName.get(name)!)
             expect(places.every((p) => p.area === course.area && p.moods.includes(mood))).toBe(true)
+            const order = places.map((p) => TEST_PLACES.indexOf(p))
+            expect(order).toEqual([...order].sort((a, b) => a - b))
             expect(course.title).toBe(`${course.area} 하루 코스`)
             expect(course.cost).toBe(places[0].fee + places[1].fee + places[2].fee)
           }

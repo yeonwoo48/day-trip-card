@@ -11,6 +11,7 @@ export function validateCourses(answer: unknown, candidates: readonly Place[]): 
   if (!Array.isArray(items) || items.length !== COURSE_COUNT) return null
 
   const byId = new Map(candidates.map((place) => [place.id, place]))
+  const orderOf = new Map(candidates.map((place, i) => [place.id, i]))
   const used = new Set<string>()
   const courses: Course[] = []
 
@@ -26,7 +27,8 @@ export function validateCourses(answer: unknown, candidates: readonly Place[]): 
       used.add(place.id)
       places.push(place)
     }
-    const [first, second, third] = places
+    // 방문 순서는 AI에 맡기지 않고 목록의 순서를 쓴다.
+    const [first, second, third] = places.sort((a, b) => orderOf.get(a.id)! - orderOf.get(b.id)!)
     if (second.area !== first.area || third.area !== first.area) return null
 
     courses.push({

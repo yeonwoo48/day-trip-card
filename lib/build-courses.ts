@@ -42,10 +42,13 @@ export function pickCandidates(places: readonly Place[], region: string, mood: M
 // 코스 4개를 만들 수 없으면 null이다. (PRD 5장, R9)
 export function buildCourses(places: readonly Place[], region: string, mood: Mood): Course[] | null {
   const byArea = groupByArea(shuffle(findPlaces(places, region, mood)))
+  const orderOf = new Map(places.map((place, i) => [place.id, i]))
   const groups: Place[][] = []
   for (const inArea of byArea.values()) {
     for (let i = 0; i + PLACES_PER_COURSE <= inArea.length; i += PLACES_PER_COURSE) {
-      groups.push(inArea.slice(i, i + PLACES_PER_COURSE))
+      // 고르는 것은 무작위, 도는 순서는 목록의 순서다.
+      const group = inArea.slice(i, i + PLACES_PER_COURSE)
+      groups.push(group.sort((a, b) => orderOf.get(a.id)! - orderOf.get(b.id)!))
     }
   }
   if (groups.length < COURSE_COUNT) return null

@@ -95,6 +95,10 @@ describe('validateCourses', () => {
     expect(change(() => {})?.map((c) => c.title)).toEqual(['이름', '이름', '이름', '이름'])
   })
 
+  test('방문 순서는 AI가 적은 순서가 아니라 목록의 순서다', () => {
+    expect(change((c) => c[0].placeIds.reverse())?.[0].places).toEqual(change(() => {})?.[0].places)
+  })
+
   test.each<[string, (items: Item[]) => void]>([
     ['코스가 3개', (c) => c.pop()],
     ['이름이 빔', (c) => (c[0].title = '  ')],
