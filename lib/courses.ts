@@ -7,7 +7,8 @@ export type Course = {
   cost: number
 }
 
-export const COURSES: Course[] = [
+// 확인한 장소가 lib/places.ts에 들어오기 전까지만 쓰는 예시 코스.
+export const SAMPLE_COURSES: Course[] = [
   { title: '수원 성곽길 한 바퀴', area: '수원', places: ['화성행궁', '방화수류정', '행궁동 골목'], travelMinutes: 60, cost: 2000 },
   { title: '인천 개항장 산책', area: '인천', places: ['차이나타운', '자유공원', '신포국제시장'], travelMinutes: 75, cost: 0 },
   { title: '전주 한옥 골목', area: '전주', places: ['전주한옥마을', '경기전', '남부시장'], travelMinutes: 110, cost: 3000 },
@@ -47,13 +48,4 @@ export function formatCost(cost: number) {
 
 export function mapSearchUrl(area: string, place: string) {
   return `https://map.naver.com/p/search/${encodeURIComponent(`${area} ${place}`)}`
-}
-
-export function shuffledCourseOrder() {
-  const order = COURSES.map((_, i) => i)
-  for (let i = order.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[order[i], order[j]] = [order[j], order[i]]
-  }
-  return order
 }

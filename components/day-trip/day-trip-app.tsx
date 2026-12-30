@@ -1,14 +1,17 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { COURSES, shuffledCourseOrder } from '@/lib/courses'
+import { useEffect, useRef, useState } from 'react'
+import type { Course } from '@/lib/courses'
 import type { Mood } from '@/lib/memes'
+import { requestCourses } from '@/lib/request-courses'
 import { PickScreen, type Companion } from './pick-screen'
 import { ShuffleScreen } from './shuffle-screen'
 import { CardScreen } from './card-screen'
 import { CollectScreen } from './collect-screen'
 import { DecideScreen } from './decide-screen'
 import { FailScreen } from './fail-screen'
+
+const MIN_SHUFFLE_MS = 1000
 
 type Screen = 'pick' | 'shuffle' | 'card' | 'collect' | 'decide' | 'fail'
 
@@ -17,26 +20,40 @@ export function DayTripApp() {
   const [region, setRegion] = useState('')
   const [mood, setMood] = useState<Mood | null>(null)
   const [companion, setCompanion] = useState<Companion | null>(null)
-  const [order, setOrder] = useState<number[]>(() => COURSES.map((_, i) => i))
+  const [courses, setCourses] = useState<Course[]>([])
   const [seenCount, setSeenCount] = useState(1)
-  const [chosen, setChosen] = useState<number | null>(null)
+  const [chosen, setChosen] = useState<Course | null>(null)
+  // 뒤로 가기로 취소된 뽑기의 결과가 늦게 와도 무시하려고 센다.
+  const drawId = useRef(0)
 
   const regionLabel = region || '서울'
-  const seenCourses = order.slice(0, seenCount).map((i) => COURSES[i])
+  const seenCourses = courses.slice(0, seenCount)
 
   const goTo = (next: Screen) => {
     setScreen(next)
     window.scrollTo({ top: 0 })
   }
 
-  const startShuffle = () => {
-    setOrder(shuffledCourseOrder())
+  const startShuffle = async () => {
+    if (!mood) return
+    const id = ++drawId.current
     setSeenCount(1)
     setChosen(null)
     goTo('shuffle')
+
+    // 답이 빨리 와도 섞는 화면을 최소 1초는 보여 준다. (PRD R6)
+    const [drawn] = await Promise.all([
+      requestCourses(region, mood),
+      new Promise((resolve) => window.setTimeout(resolve, MIN_SHUFFLE_MS)),
+    ])
+    if (id !== drawId.current) return
+
+    setCourses(drawn ?? [])
+    goTo(drawn ? 'card' : 'fail')
   }
 
   const reset = () => {
+    drawId.current++
     setRegion('')
     setMood(null)
     setCompanion(null)
@@ -74,18 +91,18 @@ export function DayTripApp() {
           onSubmit={submitPick}
         />
       )}
-      {screen === 'shuffle' && <ShuffleScreen onDone={() => goTo('card')} />}
+      {screen === 'shuffle' && <ShuffleScreen />}
       {screen === 'card' && (
         <CardScreen
           step={seenCount - 1}
           course={seenCourses[seenCount - 1]}
           region={regionLabel}
           onPick={() => {
-            setChosen(order[seenCount - 1])
+            setChosen(seenCourses[seenCount - 1])
             goTo('decide')
           }}
           onNext={() => {
-            if (seenCount >= COURSES.length) goTo('collect')
+            if (seenCount >= courses.length) goTo('collect')
             else setSeenCount((n) => n + 1)
           }}
         />
@@ -95,13 +112,13 @@ export function DayTripApp() {
           courses={seenCourses}
           region={regionLabel}
           onPick={(index) => {
-            setChosen(order[index])
+            setChosen(seenCourses[index])
             goTo('decide')
           }}
         />
       )}
-      {screen === 'decide' && chosen !== null && (
-        <DecideScreen course={COURSES[chosen]} region={regionLabel} onRestart={restart} />
+      {screen === 'decide' && chosen && (
+        <DecideScreen course={chosen} region={regionLabel} onRestart={restart} />
       )}
       {screen === 'fail' && <FailScreen onRetry={startShuffle} onRestart={restart} />}
     </main>

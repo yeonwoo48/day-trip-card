@@ -8,7 +8,12 @@ export const PICK_MEMES = {
 
 export const SHUFFLE_TEXT = {
   title: '오늘의 카드를 섞는 중',
-  meme: '딸깍 한 번에 하루가 걸려 있음.',
+  // 기다린 시간(ms)이 지나면 다음 문구로 바뀐다.
+  memes: [
+    { after: 0, line: '딸깍 한 번에 하루가 걸려 있음.' },
+    { after: 4000, line: '감자가 지도를 거꾸로 들고 있음.' },
+    { after: 8000, line: '감자가 신발 끈을 다시 묶는 중.' },
+  ],
 }
 
 export const CARD_STEPS = [
