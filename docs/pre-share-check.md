@@ -20,6 +20,7 @@
 - "백남준아트센터에서 기흥호수공원까지"처럼 방문 순서와 반대인 이름이 나왔다. 장소를 먼저 고른 뒤 순서대로 이름을 짓게 했다.
 - 이름이 21자까지 길어져 8~16자로 줄이게 했다.
 - 고친 뒤 6번 뽑아 5번 성공했다(1번은 과부하 503). "~에서 ~까지" 이름은 모두 방문 순서와 맞았고, 가장 긴 이름은 17자였다.
+- 배포한 뒤에도 오산에서 "수목원에서 고인돌공원까지"가 나와, 오산의 순서를 미술관 → 수목원 → 고인돌공원으로 뒤집었다. 거리는 약 3.1km로 같다.
 
 ## 무료 조건
 
@@ -57,9 +58,9 @@
 | 양평 | [두물머리](https://map.naver.com/p/search/%EC%96%91%ED%8F%89%20%EB%91%90%EB%AC%BC%EB%A8%B8%EB%A6%AC) | 무료 | |
 | 양평 | [세미원](https://map.naver.com/p/search/%EC%96%91%ED%8F%89%20%EC%84%B8%EB%AF%B8%EC%9B%90) | 7,000원 | |
 | 양평 | [양수리전통시장](https://map.naver.com/p/search/%EC%96%91%ED%8F%89%20%EC%96%91%EC%88%98%EB%A6%AC%EC%A0%84%ED%86%B5%EC%8B%9C%EC%9E%A5) | 무료 | |
-| 오산 | [오산 고인돌공원](https://map.naver.com/p/search/%EC%98%A4%EC%82%B0%20%EC%98%A4%EC%82%B0%20%EA%B3%A0%EC%9D%B8%EB%8F%8C%EA%B3%B5%EC%9B%90) | 무료 | |
-| 오산 | [물향기수목원](https://map.naver.com/p/search/%EC%98%A4%EC%82%B0%20%EB%AC%BC%ED%96%A5%EA%B8%B0%EC%88%98%EB%AA%A9%EC%9B%90) | 무료 | |
 | 오산 | [오산시립미술관](https://map.naver.com/p/search/%EC%98%A4%EC%82%B0%20%EC%98%A4%EC%82%B0%EC%8B%9C%EB%A6%BD%EB%AF%B8%EC%88%A0%EA%B4%80) | 무료 | |
+| 오산 | [물향기수목원](https://map.naver.com/p/search/%EC%98%A4%EC%82%B0%20%EB%AC%BC%ED%96%A5%EA%B8%B0%EC%88%98%EB%AA%A9%EC%9B%90) | 무료 | |
+| 오산 | [오산 고인돌공원](https://map.naver.com/p/search/%EC%98%A4%EC%82%B0%20%EC%98%A4%EC%82%B0%20%EA%B3%A0%EC%9D%B8%EB%8F%8C%EA%B3%B5%EC%9B%90) | 무료 | |
 | 구리 | [동구릉](https://map.naver.com/p/search/%EA%B5%AC%EB%A6%AC%20%EB%8F%99%EA%B5%AC%EB%A6%89) | 1,000원 | |
 | 구리 | [구리전통시장](https://map.naver.com/p/search/%EA%B5%AC%EB%A6%AC%20%EA%B5%AC%EB%A6%AC%EC%A0%84%ED%86%B5%EC%8B%9C%EC%9E%A5) | 무료 | |
 | 구리 | [장자호수공원](https://map.naver.com/p/search/%EA%B5%AC%EB%A6%AC%20%EC%9E%A5%EC%9E%90%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90) | 무료 | |
