@@ -1,0 +1,87 @@
+# 공유 전 점검 기록
+
+2026-12-30. PRD 9장의 "공유 전 점검" 8개를 확인한 기록이다.
+
+## 결과
+
+| 점검할 것 | 결과 | 확인한 방법 |
+|---|---|---|
+| R1~R29가 모두 참이다 | 통과 | 배포본을 자동으로 눌러 29개를 모두 확인 |
+| 모든 조합에서 AI 카드가 나온다 | 통과 | 배포본에서 6개 조합을 1번씩 뽑아 모두 성공 |
+| AI를 꺼도 끝까지 돌아간다 | 통과 | 오류, 연결 끊김, 15초 무응답을 흉내 내 결정 화면까지 확인 |
+| 장소를 네이버 지도에서 확인했다 | **연우 확인 필요** | 아래 장소 확인표 |
+| 화면 코드와 GitHub에 API 키가 없다 | 통과 | 배포된 파일과 모든 커밋을 검색 |
+| 아이폰과 안드로이드에서 어긋나지 않는다 | **안드로이드 확인 필요** | 아이폰 사파리와 같은 종류의 엔진(WebKit)으로 화면 크기 3가지를 확인. 실제 안드로이드는 아직 |
+| 밈 문구를 다시 읽었다 | **연우 확인 필요** | 바꿀 문구는 PRD 6장 표에 있다 |
+| 무료 조건을 다시 확인했다 | 일부 통과 | 아래 무료 조건 |
+
+## 점검하며 고친 것
+
+- "백남준아트센터에서 기흥호수공원까지"처럼 방문 순서와 반대인 이름이 나왔다. 장소를 먼저 고른 뒤 순서대로 이름을 짓게 했다.
+- 이름이 21자까지 길어져 8~16자로 줄이게 했다.
+- 고친 뒤 6번 뽑아 5번 성공했다(1번은 과부하 503). "~에서 ~까지" 이름은 모두 방문 순서와 맞았고, 가장 긴 이름은 17자였다.
+
+## 무료 조건
+
+- **Vercel Hobby:** 비상업 용도만 되고 함수 호출은 월 100만 번까지다. PRD와 같다. ([공식 문서](https://vercel.com/docs/plans/hobby))
+- **Gemini:** 공식 문서에는 무료 한도 숫자가 없고 AI Studio에서만 볼 수 있다. 다른 사이트에는 `gemini-3.5-flash-lite`가 1분에 15번, 하루 500번이라고 나온다. **정확한 값은 연우가 AI Studio에서 확인한다.** (Q13)
+- 한도를 넘어도 예비 코스가 나오므로 서비스는 멈추지 않는다.
+
+## 장소 확인표
+
+장소 이름을 누르면 네이버 지도가 열린다. 문을 닫았거나 입장료가 다르면 마지막 칸에 적는다. 입장료는 어른 1명 기준이다.
+
+| 시·군 | 장소 | 입장료 | 다른 점 |
+|---|---|---|---|
+| 과천 | [서울대공원 동물원](https://map.naver.com/p/search/%EA%B3%BC%EC%B2%9C%20%EC%84%9C%EC%9A%B8%EB%8C%80%EA%B3%B5%EC%9B%90%20%EB%8F%99%EB%AC%BC%EC%9B%90) | 5,000원 | |
+| 과천 | [국립현대미술관 과천](https://map.naver.com/p/search/%EA%B3%BC%EC%B2%9C%20%EA%B5%AD%EB%A6%BD%ED%98%84%EB%8C%80%EB%AF%B8%EC%88%A0%EA%B4%80%20%EA%B3%BC%EC%B2%9C) | 3,000원 | |
+| 과천 | [국립과천과학관](https://map.naver.com/p/search/%EA%B3%BC%EC%B2%9C%20%EA%B5%AD%EB%A6%BD%EA%B3%BC%EC%B2%9C%EA%B3%BC%ED%95%99%EA%B4%80) | 4,000원 | |
+| 용인 | [기흥호수공원](https://map.naver.com/p/search/%EC%9A%A9%EC%9D%B8%20%EA%B8%B0%ED%9D%A5%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90) | 무료 | |
+| 용인 | [백남준아트센터](https://map.naver.com/p/search/%EC%9A%A9%EC%9D%B8%20%EB%B0%B1%EB%82%A8%EC%A4%80%EC%95%84%ED%8A%B8%EC%84%BC%ED%84%B0) | 무료 | |
+| 용인 | [경기도박물관](https://map.naver.com/p/search/%EC%9A%A9%EC%9D%B8%20%EA%B2%BD%EA%B8%B0%EB%8F%84%EB%B0%95%EB%AC%BC%EA%B4%80) | 무료 | |
+| 광명 | [광명동굴](https://map.naver.com/p/search/%EA%B4%91%EB%AA%85%20%EA%B4%91%EB%AA%85%EB%8F%99%EA%B5%B4) | 10,000원 | |
+| 광명 | [기형도문학관](https://map.naver.com/p/search/%EA%B4%91%EB%AA%85%20%EA%B8%B0%ED%98%95%EB%8F%84%EB%AC%B8%ED%95%99%EA%B4%80) | 무료 | |
+| 광명 | [도덕산 출렁다리](https://map.naver.com/p/search/%EA%B4%91%EB%AA%85%20%EB%8F%84%EB%8D%95%EC%82%B0%20%EC%B6%9C%EB%A0%81%EB%8B%A4%EB%A6%AC) | 무료 | |
+| 시흥 | [시흥오이도박물관](https://map.naver.com/p/search/%EC%8B%9C%ED%9D%A5%20%EC%8B%9C%ED%9D%A5%EC%98%A4%EC%9D%B4%EB%8F%84%EB%B0%95%EB%AC%BC%EA%B4%80) | 무료 | |
+| 시흥 | [오이도 선사유적공원](https://map.naver.com/p/search/%EC%8B%9C%ED%9D%A5%20%EC%98%A4%EC%9D%B4%EB%8F%84%20%EC%84%A0%EC%82%AC%EC%9C%A0%EC%A0%81%EA%B3%B5%EC%9B%90) | 무료 | |
+| 시흥 | [오이도 빨강등대](https://map.naver.com/p/search/%EC%8B%9C%ED%9D%A5%20%EC%98%A4%EC%9D%B4%EB%8F%84%20%EB%B9%A8%EA%B0%95%EB%93%B1%EB%8C%80) | 무료 | |
+| 수원 | [화성행궁](https://map.naver.com/p/search/%EC%88%98%EC%9B%90%20%ED%99%94%EC%84%B1%ED%96%89%EA%B6%81) | 2,000원 | |
+| 수원 | [수원시립미술관](https://map.naver.com/p/search/%EC%88%98%EC%9B%90%20%EC%88%98%EC%9B%90%EC%8B%9C%EB%A6%BD%EB%AF%B8%EC%88%A0%EA%B4%80) | 4,000원 | |
+| 수원 | [장안문](https://map.naver.com/p/search/%EC%88%98%EC%9B%90%20%EC%9E%A5%EC%95%88%EB%AC%B8) | 무료 | |
+| 인천 | [차이나타운](https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EC%B0%A8%EC%9D%B4%EB%82%98%ED%83%80%EC%9A%B4) | 무료 | |
+| 인천 | [인천개항박물관](https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EC%9D%B8%EC%B2%9C%EA%B0%9C%ED%95%AD%EB%B0%95%EB%AC%BC%EA%B4%80) | 500원 | |
+| 인천 | [신포국제시장](https://map.naver.com/p/search/%EC%9D%B8%EC%B2%9C%20%EC%8B%A0%ED%8F%AC%EA%B5%AD%EC%A0%9C%EC%8B%9C%EC%9E%A5) | 무료 | |
+| 고양 | [일산호수공원](https://map.naver.com/p/search/%EA%B3%A0%EC%96%91%20%EC%9D%BC%EC%82%B0%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90) | 무료 | |
+| 고양 | [정발산공원](https://map.naver.com/p/search/%EA%B3%A0%EC%96%91%20%EC%A0%95%EB%B0%9C%EC%82%B0%EA%B3%B5%EC%9B%90) | 무료 | |
+| 고양 | [밤리단길](https://map.naver.com/p/search/%EA%B3%A0%EC%96%91%20%EB%B0%A4%EB%A6%AC%EB%8B%A8%EA%B8%B8) | 무료 | |
+| 양평 | [두물머리](https://map.naver.com/p/search/%EC%96%91%ED%8F%89%20%EB%91%90%EB%AC%BC%EB%A8%B8%EB%A6%AC) | 무료 | |
+| 양평 | [세미원](https://map.naver.com/p/search/%EC%96%91%ED%8F%89%20%EC%84%B8%EB%AF%B8%EC%9B%90) | 7,000원 | |
+| 양평 | [양수리전통시장](https://map.naver.com/p/search/%EC%96%91%ED%8F%89%20%EC%96%91%EC%88%98%EB%A6%AC%EC%A0%84%ED%86%B5%EC%8B%9C%EC%9E%A5) | 무료 | |
+| 오산 | [오산 고인돌공원](https://map.naver.com/p/search/%EC%98%A4%EC%82%B0%20%EC%98%A4%EC%82%B0%20%EA%B3%A0%EC%9D%B8%EB%8F%8C%EA%B3%B5%EC%9B%90) | 무료 | |
+| 오산 | [물향기수목원](https://map.naver.com/p/search/%EC%98%A4%EC%82%B0%20%EB%AC%BC%ED%96%A5%EA%B8%B0%EC%88%98%EB%AA%A9%EC%9B%90) | 무료 | |
+| 오산 | [오산시립미술관](https://map.naver.com/p/search/%EC%98%A4%EC%82%B0%20%EC%98%A4%EC%82%B0%EC%8B%9C%EB%A6%BD%EB%AF%B8%EC%88%A0%EA%B4%80) | 무료 | |
+| 구리 | [동구릉](https://map.naver.com/p/search/%EA%B5%AC%EB%A6%AC%20%EB%8F%99%EA%B5%AC%EB%A6%89) | 1,000원 | |
+| 구리 | [구리전통시장](https://map.naver.com/p/search/%EA%B5%AC%EB%A6%AC%20%EA%B5%AC%EB%A6%AC%EC%A0%84%ED%86%B5%EC%8B%9C%EC%9E%A5) | 무료 | |
+| 구리 | [장자호수공원](https://map.naver.com/p/search/%EA%B5%AC%EB%A6%AC%20%EC%9E%A5%EC%9E%90%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90) | 무료 | |
+| 안양 | [안양예술공원](https://map.naver.com/p/search/%EC%95%88%EC%96%91%20%EC%95%88%EC%96%91%EC%98%88%EC%88%A0%EA%B3%B5%EC%9B%90) | 무료 | |
+| 안양 | [김중업건축박물관](https://map.naver.com/p/search/%EC%95%88%EC%96%91%20%EA%B9%80%EC%A4%91%EC%97%85%EA%B1%B4%EC%B6%95%EB%B0%95%EB%AC%BC%EA%B4%80) | 무료 | |
+| 안양 | [안양박물관](https://map.naver.com/p/search/%EC%95%88%EC%96%91%20%EC%95%88%EC%96%91%EB%B0%95%EB%AC%BC%EA%B4%80) | 무료 | |
+| 남양주 | [물의정원](https://map.naver.com/p/search/%EB%82%A8%EC%96%91%EC%A3%BC%20%EB%AC%BC%EC%9D%98%EC%A0%95%EC%9B%90) | 무료 | |
+| 남양주 | [다산생태공원](https://map.naver.com/p/search/%EB%82%A8%EC%96%91%EC%A3%BC%20%EB%8B%A4%EC%82%B0%EC%83%9D%ED%83%9C%EA%B3%B5%EC%9B%90) | 무료 | |
+| 남양주 | [정약용유적지](https://map.naver.com/p/search/%EB%82%A8%EC%96%91%EC%A3%BC%20%EC%A0%95%EC%95%BD%EC%9A%A9%EC%9C%A0%EC%A0%81%EC%A7%80) | 무료 | |
+
+## 친구가 쓰는 모습 보기
+
+설명하지 않고 링크만 준다. 저장소가 공개이므로 친구 이름은 적지 않는다.
+
+1. 최근에 하루가 비었는데 어디 갈지 못 정한 적이 있어? 그때 어떻게 했어?
+2. 몇 번째 카드에서 골랐어? 못 골랐다면 왜?
+3. 오늘 정말 비어 있다면 이 카드를 보고 출발할 것 같아? 무엇이 걸려?
+
+| 친구 | 휴대폰 | 감자 → 가자를 알아챘나 | 1번 답 | 2번 답 | 3번 답 |
+|---|---|---|---|---|---|
+| A | | | | | |
+| B | | | | | |
+| C | | | | | |
+| D | | | | | |
+| E | | | | | |

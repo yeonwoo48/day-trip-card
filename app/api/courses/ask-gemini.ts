@@ -36,10 +36,11 @@ function buildPrompt(region: string, mood: Mood, companion: Companion, candidate
 - 같은 장소를 두 번 쓰지 않는다.
 
 코스 이름 짓기:
-- 한국어로 짧게(공백 포함 16자 이내) 짓는다. 이모지와 따옴표는 넣지 않는다.
+- 한국어로 짧게(공백 포함 8~16자) 짓는다. 장소 이름이 길면 "수목원", "등대"처럼 줄여 쓴다. 이모지와 따옴표는 넣지 않는다.
 - 이름만 보고 어디인지 떠오르게, 그 코스의 장소 1~2곳이나 장소의 종류를 넣는다.
 - "문화", "예술", "힐링", "자연", "감성", "탐방", "투어"처럼 어디에나 붙는 말은 쓰지 않는다. "코스"로 끝내지 않는다.
 - 장소 이름만 나란히 적지 않는다. 무엇을 하는 하루인지 드러나게 "~에서 ~까지", "~ 보고 ~ 한 바퀴", "~에서 쉬어 가기"처럼 이어 쓴다.
+- 이름에 장소를 2곳 넣으면 방문 순서대로 쓴다. "A에서 B까지"는 A가 B보다 먼저 가는 곳일 때만 쓴다.
 - 4개의 이름은 서로 다른 모양으로 끝낸다.
 - 후보에서 알 수 없는 사실(맛집, 야경, 바다 전망 등)은 넣지 않는다.
 - 이런 느낌으로 짓는다(그대로 쓰지 않는다): 경복궁에서 인사동까지 / 등대 보고 시장 한 바퀴 / 호숫가에서 느긋하게
@@ -59,15 +60,16 @@ function answerSchema(candidates: readonly Place[]) {
         items: {
           type: 'object',
           properties: {
-            title: { type: 'string' },
+            // 장소를 먼저 고른 뒤 이름을 짓게 한다.
             placeIds: {
               type: 'array',
               minItems: PLACES_PER_COURSE,
               maxItems: PLACES_PER_COURSE,
               items: { type: 'string', enum: candidates.map((place) => place.id) },
             },
+            title: { type: 'string' },
           },
-          required: ['title', 'placeIds'],
+          required: ['placeIds', 'title'],
         },
       },
     },
